@@ -1,0 +1,38 @@
+[package]
+name = "owb-receipts"
+version = "0.1.0"
+edition = "2021"
+description = "Public receipts for published trade calls: SHA-256 each call, one Merkle root per publication, one Solana memo per root, chained and numbered"
+license = "MIT"
+publish = false
+
+[lib]
+name = "owb_receipts"
+path = "src/lib.rs"
+
+[[bin]]
+name = "owb-receipts"
+path = "src/main.rs"
+
+[dependencies]
+# Hashing and signing: SHA-256 for the calls and the tree, ed25519 for the transaction (Solana's signature scheme).
+sha2 = "0.10"
+ed25519-dalek = "2"
+# Solana's wire formats: base58 for keys and signatures, base64 for sendTransaction.
+bs58 = "0.5"
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# JSON-RPC to a hosted Solana endpoint over rustls (no OpenSSL, so a musl build stays static).
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+
+[dev-dependencies]
+# Tests make a throwaway keypair in memory; no key file is ever read or written by a test.
+getrandom = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

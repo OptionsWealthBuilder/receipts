@@ -1,0 +1,116 @@
+{
+  "note": "Shared by cargo test (src/fixture_tests.rs) and vitest (src/lib/receiptRecord1220.test.ts). Hashes computed independently with node:crypto.",
+  "cases": [
+    {
+      "name": "plain",
+      "call": {
+        "date": "2026-12-18",
+        "publication": "Trade of the Day",
+        "underlying": "SPY",
+        "if": "opened at the show",
+        "then": "take profit at 50% of the credit; stop at 2x the credit",
+        "trade": "Sell the SPY Jan 16 595/590 put spread"
+      },
+      "text": "OWB call v1\ndate: 2026-12-18\npublication: Trade of the Day\nunderlying: SPY\nif: opened at the show\nthen: take profit at 50% of the credit; stop at 2x the credit\ntrade: Sell the SPY Jan 16 595/590 put spread\n",
+      "leaf": "82074978372f91cf8fa630d85f9530e7454e6ecebe995b94fbf5c624d760813a"
+    },
+    {
+      "name": "whitespace folds, the ticker is upper-cased",
+      "call": {
+        "date": "2026-12-19",
+        "publication": "  Weekend   Edition ",
+        "underlying": " qqq ",
+        "if": "it closes\nabove 530",
+        "then": "\t541 to 550 ",
+        "trade": "none stated"
+      },
+      "text": "OWB call v1\ndate: 2026-12-19\npublication: Weekend Edition\nunderlying: QQQ\nif: it closes above 530\nthen: 541 to 550\ntrade: none stated\n",
+      "leaf": "573d5ca0cabff0c01bc91159d4b14cef47e9f1ea2b3341e26c21f530af171a9d"
+    },
+    {
+      "name": "a futures root and non-ASCII text stay as written",
+      "call": {
+        "date": "2026-12-18",
+        "publication": "Premarket",
+        "underlying": "/ES",
+        "if": "it reclaims 7,565",
+        "then": "7,615 → 7,644",
+        "trade": "none stated"
+      },
+      "text": "OWB call v1\ndate: 2026-12-18\npublication: Premarket\nunderlying: /ES\nif: it reclaims 7,565\nthen: 7,615 → 7,644\ntrade: none stated\n",
+      "leaf": "a4d7d8645bf55586ce21d85563392617d149467e5951a4a4289926be7cf0c1b6"
+    }
+  ],
+  "refused": [
+    {
+      "name": "a date that is not YYYY-MM-DD",
+      "call": {
+        "date": "12/18/2026",
+        "publication": "Trade of the Day",
+        "underlying": "SPY",
+        "if": "opened at the show",
+        "then": "take profit at 50% of the credit; stop at 2x the credit",
+        "trade": "Sell the SPY Jan 16 595/590 put spread"
+      }
+    },
+    {
+      "name": "an empty THEN",
+      "call": {
+        "date": "2026-12-18",
+        "publication": "Trade of the Day",
+        "underlying": "SPY",
+        "if": "opened at the show",
+        "then": "   ",
+        "trade": "Sell the SPY Jan 16 595/590 put spread"
+      }
+    },
+    {
+      "name": "a ticker with a space",
+      "call": {
+        "date": "2026-12-18",
+        "publication": "Trade of the Day",
+        "underlying": "S P Y",
+        "if": "opened at the show",
+        "then": "take profit at 50% of the credit; stop at 2x the credit",
+        "trade": "Sell the SPY Jan 16 595/590 put spread"
+      }
+    }
+  ],
+  "trees": [
+    {
+      "count": 1,
+      "texts": [
+        "OWB call v1\ndate: 2026-12-18\npublication: Trade of the Day\nunderlying: SPY\nif: opened at the show\nthen: take profit at 50% of the credit; stop at 2x the credit\ntrade: Sell the SPY Jan 16 595/590 put spread\n"
+      ],
+      "root": "82074978372f91cf8fa630d85f9530e7454e6ecebe995b94fbf5c624d760813a"
+    },
+    {
+      "count": 2,
+      "texts": [
+        "OWB call v1\ndate: 2026-12-18\npublication: Trade of the Day\nunderlying: SPY\nif: opened at the show\nthen: take profit at 50% of the credit; stop at 2x the credit\ntrade: Sell the SPY Jan 16 595/590 put spread\n",
+        "OWB call v1\ndate: 2026-12-19\npublication: Weekend Edition\nunderlying: QQQ\nif: it closes above 530\nthen: 541 to 550\ntrade: none stated\n"
+      ],
+      "root": "8244fc8f0c83c8a784876bc07803acbdd897e91bf406a181d670cd92ddd04505"
+    },
+    {
+      "count": 3,
+      "texts": [
+        "OWB call v1\ndate: 2026-12-18\npublication: Trade of the Day\nunderlying: SPY\nif: opened at the show\nthen: take profit at 50% of the credit; stop at 2x the credit\ntrade: Sell the SPY Jan 16 595/590 put spread\n",
+        "OWB call v1\ndate: 2026-12-19\npublication: Weekend Edition\nunderlying: QQQ\nif: it closes above 530\nthen: 541 to 550\ntrade: none stated\n",
+        "OWB call v1\ndate: 2026-12-18\npublication: Premarket\nunderlying: /ES\nif: it reclaims 7,565\nthen: 7,615 → 7,644\ntrade: none stated\n"
+      ],
+      "root": "00553657ce76fa06bbf14137661996c7f82b98d7b0416e633536448f5fa056bf"
+    },
+    {
+      "count": 5,
+      "texts": [
+        "OWB call v1\ndate: 2026-12-18\npublication: Trade of the Day\nunderlying: SPY\nif: opened at the show\nthen: take profit at 50% of the credit; stop at 2x the credit\ntrade: Sell the SPY Jan 16 595/590 put spread\n",
+        "OWB call v1\ndate: 2026-12-19\npublication: Weekend Edition\nunderlying: QQQ\nif: it closes above 530\nthen: 541 to 550\ntrade: none stated\n",
+        "OWB call v1\ndate: 2026-12-18\npublication: Premarket\nunderlying: /ES\nif: it reclaims 7,565\nthen: 7,615 → 7,644\ntrade: none stated\n",
+        "OWB call v1\ndate: 2026-12-18\npublication: Trade of the Day\nunderlying: SPY\nif: opened at the show\nthen: take profit at 50% of the credit; stop at 2x the credit\ntrade: Sell the IWM Jan 16 595/590 put spread\n",
+        "OWB call v1\ndate: 2026-12-19\npublication: Weekend Edition\nunderlying: DIA\nif: it closes above 530\nthen: 541 to 550\ntrade: none stated\n"
+      ],
+      "root": "4f6020306425bc15a7076ce38058723d9543f31b1598163039a865f07dc66eb0"
+    }
+  ]
+}

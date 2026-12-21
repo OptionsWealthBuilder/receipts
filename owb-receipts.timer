@@ -1,0 +1,12 @@
+# INSTALLED, NOT ENABLED by install.sh (2026-12-20). Every 15 minutes, every day: a queued receipt goes out within a
+# quarter hour of its show, and a failed one is retried on the next tick. A tick with nothing queued sends nothing.
+[Unit]
+Description=owb-receipts drain, every 15 minutes (publication receipts)
+
+[Timer]
+OnCalendar=*-*-* *:07/15:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

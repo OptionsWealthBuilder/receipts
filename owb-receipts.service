@@ -1,0 +1,43 @@
+# INSTALLED, NOT ENABLED by install.sh (2026-12-20). THE RECEIPT SENDER: one `owb-receipts drain` per tick of
+# owb-receipts.timer. It sends each publication's queued calls (written by the show pipeline's receipts.mjs into
+# /var/lib/owb-receipts/pending) as one Solana memo transaction, numbered and chained, and files the receipt. Only call
+# fingerprints go on chain. A failure leaves the file queued for the next tick; it can never hold up a show.
+[Unit]
+Description=owb-receipts drain: queued publication calls to one Solana memo each (services/receipts)
+After=network-online.target
+Wants=network-online.target
+OnFailure=owb-notify-failure@%n.service
+
+[Service]
+Type=oneshot
+User=owbreceipts
+Group=owbreceipts
+# OWB_RECEIPTS=devnet, OWB_RECEIPTS_RPC_URL (a hosted devnet endpoint). The payer key is its own 0600 file, owned by
+# owbreceipts: /etc/owb-data/solana-receipts.json. No broker credential and no Supabase key exists here.
+EnvironmentFile=/etc/owb-data/receipts.env
+Environment=OWB_RECEIPTS_KEYPAIR=/etc/owb-data/solana-receipts.json
+Environment=OWB_RECEIPTS_DIR=/var/lib/owb-receipts
+ExecStart=/srv/owb-receipts/owb-receipts drain
+
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=25%
+MemoryHigh=48M
+MemoryMax=64M
+TasksMax=4
+TimeoutStartSec=5min
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/owb-receipts
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
